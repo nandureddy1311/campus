@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Smart Campus Assistant</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f4f7f9;
+    margin: 0;
+    padding: 20px;
+  }
+  #chatbox {
+    width: 400px;
+    max-width: 100%;
+    margin: 0 auto;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 0 10px #ccc;
+    padding: 15px;
+    height: 500px;
+    overflow-y: auto;
+  }
+  .message {
+    margin: 10px 0;
+    padding: 10px 15px;
+    border-radius: 15px;
+    max-width: 80%;
+    word-wrap: break-word;
+  }
+  .user {
+    background: #007bff;
+    color: white;
+    margin-left: auto;
+  }
+  .bot {
+    background: #e2e2e2;
+    color: #333;
+    margin-right: auto;
+  }
+  #input-area {
+    margin-top: 15px;
+    display: flex;
+  }
+  #input-area input {
+    flex-grow: 1;
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 25px;
+    border: 1px solid #ccc;
+  }
+  #input-area button {
+    padding: 10px 15px;
+    margin-left: 10px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+<h2 style="text-align:center;">Smart Campus Assistant</h2>
+<div id="chatbox">
+  <div class="message bot">Hello! I’m your Smart Campus Assistant. Ask me about schedules, facilities, dining, library, or administration.</div>
+</div>
+
+<div id="input-area">
+  <input type="text" id="userInput" placeholder="Type your question here..." />
+  <button onclick="sendMessage()">Send</button>
+</div>
+
+<script>
+  const chatbox = document.getElementById('chatbox');
+  const userInput = document.getElementById('userInput');
+
+  function sendMessage() {
+    const text = userInput.value.trim();
+    if (text === '') return;
+
+    addMessage(text, 'user');
+    userInput.value = '';
+    setTimeout(() => {
+      const reply = getBotReply(text.toLowerCase());
+      addMessage(reply, 'bot');
+      chatbox.scrollTop = chatbox.scrollHeight;
+    }, 500);
+  }
+
+  function addMessage(text, sender) {
+    const msgDiv = document.createElement('div');
+    msgDiv.classList.add('message', sender);
+    msgDiv.textContent = text;
+    chatbox.appendChild(msgDiv);
+    chatbox.scrollTop = chatbox.scrollHeight;
+  }
+
+  // Simple keyword-based responses
+  function getBotReply(input) {
+    // Schedules
+    if (input.includes('schedule') || input.includes('timetable') || input.includes('class time')) {
+      return 'Class schedules are available on the campus portal from 8 AM to 6 PM, Monday to Friday.';
+    }
+    // Facilities
+    if (input.includes('facility') || input.includes('gym') || input.includes('labs') || input.includes('parking')) {
+      return 'Our campus facilities include a gym, computer labs, parking lots, and study rooms. Which facility do you want to know about?';
+    }
+    // Dining
+    if (input.includes('dining') || input.includes('cafeteria') || input.includes('food')) {
+      return 'The main cafeteria is open from 7 AM to 8 PM, serving breakfast, lunch, and dinner. We also have coffee shops around campus.';
+    }
+    // Library
+    if (input.includes('library') || input.includes('books') || input.includes('study room')) {
+      return 'The library is open from 8 AM to 10 PM daily. You can borrow books with your student ID and reserve study rooms online.';
+    }
+    // Administrative Procedures
+    if (input.includes('admission') || input.includes('registration') || input.includes('fees') || input.includes('administration')) {
+      return 'For administrative procedures like admission, registration, or fee payment, please visit the administration office from 9 AM to 5 PM.';
+    }
+    // Default reply
+    return "Sorry, I didn't understand that. Please ask about schedules, facilities, dining, library services, or administrative procedures.";
+  }
+
+  // Optional: allow Enter key to send message
+  userInput.addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') sendMessage();
+  });
+</script>
+
+</body>
+</html>
